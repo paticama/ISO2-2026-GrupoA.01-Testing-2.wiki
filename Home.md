@@ -6,7 +6,7 @@ Repository for **Problem 2 (Second Problem: Scholarship Calculation)** of the So
 
 | Stage | Description | Responsible Pair | Status |
 | :--- | :--- | :--- | :--- |
-| **Step 1** | Implement the program using Maven | Pair 2 *Åsta & Victoria* | Done |
+| **Step 1** | Implement the program using Maven | Pair 2: *Åsta & Victoria* | Done |
 | **Step 2** | Design test cases (Theoretical Exercise) | *(Pair / names)* | Pending |
 | **Step 3** | Implement JUnit tests & Surefire/JaCoCo reports | *(Pair / names)* | Pending |
 
