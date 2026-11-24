@@ -6,7 +6,7 @@ Repository for **Problem 2 (Second Problem: Scholarship Calculation)** of the So
 
 | Stage | Description | Responsible Pair | Status |
 | :--- | :--- | :--- | :--- |
-| **Step 1** | Implement the program using Maven | Pair 2: *Åsta & Victoria* | Done |
+| **Step 1** | Implement the program using Maven | Pair 2: Åsta & Victoria | Done |
 | **Step 2** | Design test cases (Theoretical Exercise) | *(Pair / names)* | Pending |
 | **Step 3** | Implement JUnit tests & Surefire/JaCoCo reports | *(Pair / names)* | Pending |
 
@@ -29,7 +29,7 @@ Repository for **Problem 2 (Second Problem: Scholarship Calculation)** of the So
    4. `LARGE_FAMILY` (GPA ≥ 5.0, family income < €15,000, and ≥ 3 siblings)
    5. `NONE` (when none apply)
 2. **GPA Gap (`8.4 < GPA < 8.5`)**: Not eligible for `RESIDENCE` (max 8.4) or `EXCELLENCE` (min 8.5), though still eligible for `INCLUSION` or `LARGE_FAMILY` if their conditions are met.
-3. **Validation**: `isValidProfile(StudentProfile)` throws `IllegalArgumentException` if the profile is `null` or any attribute is out of bounds (`gpa` not in `[0.0, 10.0]` or `NaN`, `familyIncome < 0` or non-finite, `distanceFromCampus < 0` or non-finite, `disabilityDegree` not in `[0, 100]`, `numberOfSiblings < 0`). `StudentProfile` does not throw in its constructor so invalid profiles can be passed directly to `isValidProfile` during testing.
+3. **Validation**: `isValidProfile(StudentProfile)` throws `IllegalArgumentException` if the profile is `null` or any attribute is out of bounds (`gpa` outside `[0.0, 10.0]`, `familyIncome < 0`, `distanceFromCampus < 0`, `disabilityDegree` outside `[0, 100]`, `numberOfSiblings < 0`). `StudentProfile` does not throw in its constructor so invalid profiles can be passed directly to `isValidProfile` during testing.
 
 ---
 
