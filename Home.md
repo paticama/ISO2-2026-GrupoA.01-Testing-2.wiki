@@ -56,3 +56,9 @@ Repository for **Problem 2 (Second Problem: Scholarship Calculation)** of the So
 | Element | Instruction Coverage | Branch Coverage | Line Coverage | Method Coverage |
 | :--- | :---: | :---: | :---: | :---: |
 | `es.universidad.scholarship` | *TBD* | *TBD* | *TBD* | *TBD* |
+
+---
+
+<div align="center">
+  <sub>Software Engineering II • Superior School of Informatics (ESI) • University of Castilla-La Mancha (UCLM)</sub>
+</div>
