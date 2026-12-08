@@ -1,64 +1,71 @@
-# ISO2-2026-GrupoA.01-Testing-2 — Scholarship Calculation (ET.02.03)
+# ISO2-2026-GrupoA01-Testing-P2 — Testing Report
 
-Repository for **Problem 2 (Second Problem: Scholarship Calculation)** of the Software Engineering 2 testing assignment.
+## Work Distribution by Pairs
 
-## Work Assignment by Pairs
+| Step | Task | Responsible Pair |
+|---|---|---|
+| **Step 1** | Program implementation (Maven) | Pair 2 — Åsta Emilie Bergym & Victoria Rodríguez Álamo |
+| **Step 2** | Test case design (theoretical exercise) | Pair 3 — Alba de la Mata Domínguez & Rafael Camilo Rubio Quintero |
+| **Step 3** | JUnit 5 implementation, Surefire & JaCoCo | Pair 1 — Antonio Natán Fechete Carpea & Patricia Camacho Rivallo |
 
-| Stage | Description | Responsible Pair | Status |
-| :--- | :--- | :--- | :--- |
-| **Step 1** | Implement the program using Maven | Pair 2: Åsta & Victoria | Done |
-| **Step 2** | Design test cases (Theoretical Exercise) | *(Pair / names)* | Pending |
-| **Step 3** | Implement JUnit tests & Surefire/JaCoCo reports | *(Pair / names)* | Pending |
-
----
-
-## Step 1 — Program Implementation
-
-- **Base package**: `es.universidad.scholarship`
-- **Implemented classes**:
-  - `StudentProfile`: immutable domain model (`gpa`, `familyIncome`, `distanceFromCampus`, `disabilityDegree`, `numberOfSiblings`) with getters.
-  - `ScholarshipType`: enum (`EXCELLENCE`, `RESIDENCE`, `LARGE_FAMILY`, `INCLUSION`, `NONE`).
-  - `ScholarshipService`: validation (`isValidProfile`) and eligibility evaluation (`determineScholarship`, `meetsExcellenceRequirements`, `meetsResidenceRequirements`, `meetsLargeFamilyRequirements`, `meetsInclusionRequirements`).
-
-### Design Assumptions & Ambiguity Resolution
-
-1. **Overlapping Scholarship Eligibility**: When a student profile meets the criteria of more than one scholarship simultaneously, `determineScholarship(StudentProfile)` evaluates all rules and applies a deterministic priority order:
-   1. `EXCELLENCE` (GPA ≥ 8.5 and family income < €30,000)
-   2. `INCLUSION` (disability degree ≥ 33% and GPA ≥ 5.0)
-   3. `RESIDENCE` (6.5 ≤ GPA ≤ 8.4, family income < €20,000, and distance > 50 km)
-   4. `LARGE_FAMILY` (GPA ≥ 5.0, family income < €15,000, and ≥ 3 siblings)
-   5. `NONE` (when none apply)
-2. **GPA Gap (`8.4 < GPA < 8.5`)**: Not eligible for `RESIDENCE` (max 8.4) or `EXCELLENCE` (min 8.5), though still eligible for `INCLUSION` or `LARGE_FAMILY` if their conditions are met.
-3. **Validation**: `isValidProfile(StudentProfile)` throws `IllegalArgumentException` if the profile is `null` or any attribute is out of bounds (`gpa` outside `[0.0, 10.0]`, `familyIncome < 0`, `distanceFromCampus < 0`, `disabilityDegree` outside `[0, 100]`, `numberOfSiblings < 0`). `StudentProfile` does not throw in its constructor so invalid profiles can be passed directly to `isValidProfile` during testing.
+- **Step 2 document (PDF):** `[ISO2-2026-GrupoA01-Testing-P2.pdf]` *(añadir enlace una vez subido al repositorio)*
+- **Branching workflow:** implementation on `main` and `develop`; Step 3 JUnit tests to be placed on a dedicated `hotfix` branch created from `develop`.
 
 ---
 
-## Step 2 — Test Case Design (Theoretical Exercise)
+## Step 1 — Implemented Structure (`es.universidad.scholarship`)
 
-- **Branch**: `develop` *(update if different)*
-- **Test Case Design PDF**: *[Link to `ISO2-2026-GrupoA01-Testing-P2.pdf`]*
-
----
-
-## Step 3 — JUnit Implementation & Coverage Report
-
-- **Branch**: `hotfix` (from `develop`)
-- **Minimum required coverage**: 80% (including critical business logic methods)
-
-### Surefire Test Results
-
-| Tests Run | Failures | Errors | Skipped |
-| :---: | :---: | :---: | :---: |
-| *TBD* | *TBD* | *TBD* | *TBD* |
-
-### JaCoCo Coverage Results
-
-| Element | Instruction Coverage | Branch Coverage | Line Coverage | Method Coverage |
-| :--- | :---: | :---: | :---: | :---: |
-| `es.universidad.scholarship` | *TBD* | *TBD* | *TBD* | *TBD* |
+| Class | Role |
+|---|---|
+| `StudentProfile` | Immutable domain model (`gpa`, `familyIncome`, `distanceFromCampus`, `disabilityDegree`, `numberOfSiblings`) and getters. |
+| `ScholarshipType` | Enum with the possible categories: `EXCELLENCE`, `RESIDENCE`, `LARGE_FAMILY`, `INCLUSION`, `NONE`. |
+| `ScholarshipService` *(critical)* | Profile validation (`isValidProfile`) and scholarship evaluation (`determineScholarship`, `meetsExcellenceRequirements`, `meetsResidenceRequirements`, `meetsLargeFamilyRequirements`, `meetsInclusionRequirements`), including deterministic priority order (`EXCELLENCE > INCLUSION > RESIDENCE > LARGE_FAMILY > NONE`) and Earth-circumference distance limit. |
+| `ScholarshipApplication` *(entry point, excluded)* | Console entry point (`main`). |
 
 ---
 
-<div align="center">
-  <sub>Software Engineering II • Superior School of Informatics (ESI) • University of Castilla-La Mancha (UCLM)</sub>
-</div>
+## Step 3 — Test Suite Implemented (`src/test/java/es/universidad/scholarship`)
+
+*(To be completed by Pair 1 once JUnit 5 tests are pushed on the `hotfix` branch.)*
+
+| Test Class | Target Units | Tests | Techniques Covered |
+|---|---|---:|---|
+| *Pending (Pair 1)* | `ScholarshipService`, `StudentProfile`, `ScholarshipType` | — | Each-Use, Pairwise, Decision Coverage, MC/DC |
+
+---
+
+## Execution Results (Maven Surefire)
+
+Command to execute:
+
+```bash
+mvn clean test
+```
+
+| Metric | Value |
+|---|---:|
+| **Tests run** | *(Pending — Pair 1)* |
+| **Failures** | *(Pending — Pair 1)* |
+| **Errors** | *(Pending — Pair 1)* |
+| **Skipped** | *(Pending — Pair 1)* |
+| **Build status** | *(Pending — Pair 1)* |
+
+---
+
+## Code Coverage Report (JaCoCo)
+
+Generated at `target/site/jacoco/index.html` (`jacoco-maven-plugin 0.8.12`).
+
+| Class | Instructions | Branches | Lines | Methods |
+|---|---:|---:|---:|---:|
+| `es.universidad.scholarship.ScholarshipService` *(critical)* | *(Pending)* | *(Pending)* | *(Pending)* | *(Pending)* |
+| `es.universidad.scholarship.StudentProfile` | *(Pending)* | *(Pending)* | *(Pending)* | *(Pending)* |
+| `es.universidad.scholarship.ScholarshipType` | *(Pending)* | *(Pending)* | *(Pending)* | *(Pending)* |
+| `es.universidad.scholarship.ScholarshipApplication` *(entry point, excluded)* | 0% | — | 0% | 0% |
+| **Total Project** | *(Target ≥ 80%)* | *(Pending)* | *(Pending)* | *(Pending)* |
+
+---
+
+## Conclusions
+
+- *(To be completed by Pair 1 after running `mvn clean test` and verifying that total coverage exceeds 80% with 100% coverage on `ScholarshipService`.)*
